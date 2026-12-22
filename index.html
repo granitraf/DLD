@@ -27,6 +27,10 @@ h1{font-size:clamp(2.6rem,9vw,4.6rem);line-height:1;margin:0 0 6px;letter-spacin
 .btn{display:inline-block;background:var(--yel);color:var(--yi);border:0;border-radius:14px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .btn.p{background:var(--p);color:var(--pi)}
 .btn.o{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none}
+.btn.s{background:var(--card);color:var(--p);border:2px solid var(--p);box-shadow:none;padding:10px 18px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lnk{background:none;border:0;padding:10px 6px;font:inherit;font-weight:700;color:var(--p);text-decoration:underline;cursor:pointer}
 section{padding:44px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(1.7rem,5vw,2.2rem);line-height:1.15;margin:0 0 10px;color:var(--p);letter-spacing:-.01em}
 h3{font-size:1.25rem;margin:22px 0 8px}
@@ -49,7 +53,10 @@ legend{font-weight:700;font-size:1.15rem;margin-bottom:8px;padding:0}
 [data-g="need"] .chip[aria-pressed="true"]{background:var(--teal);color:var(--ti);border-color:var(--teal);font-weight:700}
 [data-g="help"] .chip[aria-pressed="true"],.sel .chip[aria-pressed="true"]{background:var(--p);color:var(--pi);border-color:var(--p);font-weight:700}
 label{font-weight:700;display:block;margin-bottom:4px}
-input[type=text]{font:inherit;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;max-width:340px;margin-bottom:18px}
+input[type=text],textarea{font:inherit;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;max-width:340px;margin-bottom:18px}
+textarea{display:block;max-width:none;min-height:6.5em;resize:vertical;margin-bottom:6px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}
+.eg.t{margin:0 0 6px}
 .out{background:var(--card);border:3px dashed var(--p);border-radius:16px;padding:16px 18px;margin:8px 0 12px;min-height:3.4em}
 .eg{color:var(--muted);font-size:.98rem}
 .tool{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 22px;margin:18px 0}
@@ -73,7 +80,7 @@ details{margin-top:12px}summary{font-weight:700;cursor:pointer;font-size:1.1rem}
 .ref{padding-left:2em;text-indent:-2em;margin:.7em 0;font-size:.95rem}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:var(--yel);color:var(--yi);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .toast.on{opacity:1}
-@media (max-width:700px){.pair,.cardprev{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.hero::after{width:150px;height:150px;right:-40px;top:-40px}}
+@media (max-width:700px){.pair,.cardprev,.row3{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.hero::after{width:150px;height:150px;right:-40px;top:-40px}}
 @media (max-width:440px){.g3{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
 </style>
@@ -115,14 +122,22 @@ details{margin-top:12px}summary{font-weight:700;cursor:pointer;font-size:1.1rem}
 <section id="profile">
 <h2>My Profile</h2>
 <h3 style="margin-top:0">Build your strengths and supports profile</h3>
-<p>Tap everything that sounds like you. You’ll get a short paragraph you can share with a teacher, coach, boss, or healthcare provider. Nothing is saved or sent anywhere.</p>
-<label for="nm">Your first name (optional):</label><input type="text" id="nm" autocomplete="off">
+<p>Tap everything that sounds like you. You’ll get a short paragraph you can share with a teacher, coach, boss, or healthcare provider. Your choices also fill in your teacher handout. Nothing is saved or sent anywhere.</p>
+<div class="row3">
+<div><label for="nm">First name (optional):</label><input type="text" id="nm" autocomplete="off" maxlength="40"></div>
+<div><label for="ln">Last name (optional):</label><input type="text" id="ln" autocomplete="off" maxlength="40"></div>
+<div><label for="tn">Teacher’s name (optional):</label><input type="text" id="tn" autocomplete="off" maxlength="60"></div>
+</div>
 <fieldset><legend>I’m good at… (tap all that apply)</legend><div class="chips" data-g="str"></div></fieldset>
 <fieldset><legend>I find it harder to…</legend><div class="chips" data-g="need"></div></fieldset>
 <fieldset><legend>What helps me…</legend><div class="chips" data-g="help"></div></fieldset>
 <p><b>Your profile:</b></p>
 <div class="out" id="profOut" aria-live="polite">Pick a few options above and your paragraph shows up here.</div>
-<button class="btn p" data-copy="profOut" type="button">Copy paragraph</button>
+<label for="pc">Parent or caregiver comments (optional):</label>
+<p class="eg t" id="pcHint">A parent or caregiver can write a note for your teacher here.</p>
+<textarea id="pc" maxlength="600" aria-describedby="pcHint"></textarea>
+<p class="eg">Your names, your choices, and these comments go into your teacher handout PDF.</p>
+<div class="btns"><a class="btn p" href="#handout">Go to my handout ↓</a><button class="lnk" data-copy="profOut" type="button">Copy paragraph</button></div>
 </section>
 
 <section id="toolbox">
@@ -138,10 +153,12 @@ details{margin-top:12px}summary{font-weight:700;cursor:pointer;font-size:1.1rem}
 
 <div class="tool"><h3>Tool 1: Phrase Bank</h3><p>Tap a phrase to copy it.</p><div class="chips" id="phrases"></div></div>
 
-<div class="tool"><h3>Tool 2: Teacher Handout</h3><div class="tw"><div>
+<div class="tool" id="handout"><h3>Tool 2: Teacher Handout</h3><div class="tw"><div>
 <p>Your teacher may not know what DLD is. This two-page handout helps you explain your developmental language disorder, share your strengths and support needs, and give your teacher practical information about DLD.</p>
 <p class="eg">A two-page, fillable PDF. Page 1 is completed by you. Page 2 gives your teacher information and classroom strategies. Fill it in on a computer, or print it and fill it in by hand.</p>
-<a class="btn p" href="assets/DLD-teacher-handout.pdf" download>Download the teacher handout (PDF)</a></div><img class="hpv" src="assets/handout-page1.png" alt="Preview of page 1 of the teacher handout: About me and my developmental language disorder (DLD)"></div></div>
+<p class="eg">The filled-in handout uses your names, choices, and comments from <a href="#profile">My Profile</a>. It adds today’s date for you. You can still change it after you download it.</p>
+<div class="btns"><button class="btn p" id="fillBtn" type="button">Download my filled-in handout (PDF)</button><a class="btn s" href="assets/DLD-teacher-handout.pdf" download>Download the blank handout (PDF)</a></div>
+<p class="eg" id="fillMsg" role="status"></p></div><img class="hpv" src="assets/handout-page1.png" alt="Preview of page 1 of the teacher handout: About me and my developmental language disorder (DLD)"></div></div>
 
 <div class="tool"><h3>Tool 3: Communication Card</h3>
 <div class="cardprev"><img src="assets/card-front.png" alt="Communication card front: I have Developmental Language Disorder (DLD). This makes it difficult for me to understand and use language. Please take a moment to read the back of this card."><img src="assets/card-back.png" alt="Communication card back: What can help me. 1. I may need more time to find words or answer. Please be patient. 2. Short sentences and simple words help me understand. 3. Please repeat or write down instructions. Remembering many steps is hard. Learn more about DLD, with a QR code."></div>
@@ -204,14 +221,39 @@ function chip(txt,pressed){const b=document.createElement('button');b.type='butt
 Object.keys(L).forEach(k=>L[k].split('|').forEach(t=>{const b=chip(t);b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');prof()};$('[data-g="'+k+'"]').appendChild(b)}));
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 const sel=g=>$$('[data-g="'+g+'"] .chip[aria-pressed="true"]').map(c=>c.textContent);
-function prof(){const s=sel('str'),n=sel('need'),h=sel('help'),nm=$('#nm').value.trim();
-if(!s.length&&!n.length&&!h.length){$('#profOut').textContent='Pick a few options above and your paragraph shows up here.';return}
+const val=id=>$('#'+id).value.trim();
+// The three sentences built from the chips. The paragraph and the handout PDF both use them.
+function parts(){const s=sel('str'),n=sel('need'),h=sel('help');return{
+strengths:s.length?'I’m good at '+list(s)+'.':'',
+challenges:n.length?'I find it harder to '+list(n)+'.':'',
+helps:h.length?'It really helps me when I get '+list(h)+'.':''}}
+function prof(){const q=parts(),nm=val('nm');
+if(!q.strengths&&!q.challenges&&!q.helps){$('#profOut').textContent='Pick a few options above and your paragraph shows up here.';return}
 let t=(nm?'Hi, I’m '+nm+'. ':'')+'I have developmental language disorder (DLD), which makes it hard for me to use and understand language. ';
-if(s.length)t+='I’m good at '+list(s)+'. ';
-if(n.length)t+='I find it harder to '+list(n)+'. ';
-if(h.length)t+='It really helps me when I get '+list(h)+'. ';
+[q.strengths,q.challenges,q.helps].forEach(x=>{if(x)t+=x+' '});
 $('#profOut').textContent=t+'Thank you for helping me do my best!'}
 $('#nm').oninput=prof;
+
+// Filled-in teacher handout. The PDF is made here in the browser; nothing is uploaded.
+const addScript=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error(src));document.head.appendChild(e)});
+let pdfTools;
+async function blankHandout(){
+// Opened straight from a folder, the browser will not let the page read the PDF, so use the built-in copy.
+if(location.protocol!=='file:')try{const r=await fetch('assets/DLD-teacher-handout.pdf');if(r.ok)return await r.arrayBuffer()}catch(e){}
+await addScript('assets/handout-template.js');return Uint8Array.from(atob(window.DLD_HANDOUT_B64),c=>c.charCodeAt(0))}
+$('#fillBtn').onclick=async()=>{const btn=$('#fillBtn'),msg=$('#fillMsg'),q=parts();
+const d={name:[val('nm'),val('ln')].filter(Boolean).join(' '),teacher:val('tn'),parent:val('pc'),
+date:new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),...q};
+if(!d.name&&!d.teacher&&!d.parent&&!q.strengths&&!q.challenges&&!q.helps){msg.innerHTML='Your profile is empty. Fill in <a href="#profile">My Profile</a> first, or download the blank handout.';return}
+btn.disabled=true;msg.textContent='Making your handout…';
+try{pdfTools=pdfTools||Promise.all([addScript('assets/pdf-lib.min.js'),addScript('assets/handout-fill.js')]);await pdfTools;
+const r=await DLDHandout.fill(await blankHandout(),d);
+const who=d.name.normalize('NFKD').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const a=document.createElement('a'),url=URL.createObjectURL(new Blob([r.bytes],{type:'application/pdf'}));
+a.href=url;a.download='DLD-teacher-handout-'+(who||'filled-in')+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+msg.textContent='Your handout is ready. It is dated '+d.date+'.'+(r.dropped?' Some letters or symbols could not be added. Open the PDF to check it, and type them in if you need to.':'')}
+catch(e){pdfTools=null;console.error(e);msg.textContent='Sorry, that did not work. Try again, or download the blank handout.'}
+btn.disabled=false};
 ['Can you say that another way?','Can you repeat that, please?','Can you give me an example?','I need a minute to think.','Can you write that down for me?','Can I say it back to check I understood?','What’s the most important part?','Can we go step by step?','Can I answer in writing?','I have DLD, which can make this harder. Here’s what helps me.'].forEach(p=>{const b=chip('“'+p+'”');b.onclick=()=>copy(p);$('#phrases').appendChild(b)});
 const W={'Teacher':['Teachers can change how they teach only if they know what you need.','“Could you write the instructions down for me?”','Bring your handout.'],
 'Friend':['Friends can be more patient, and it feels good to be understood.','“Sometimes I need a minute to find my words.”','You don’t have to explain everything. Share just what helps.'],
