@@ -30,7 +30,6 @@ h1{font-size:clamp(2.6rem,9vw,4.6rem);line-height:1;margin:0 0 6px;letter-spacin
 .btn.s{background:var(--card);color:var(--p);border:2px solid var(--p);box-shadow:none;padding:10px 18px}
 .btn[disabled]{opacity:.6;cursor:wait}
 .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.lnk{background:none;border:0;padding:10px 6px;font:inherit;font-weight:700;color:var(--p);text-decoration:underline;cursor:pointer}
 section{padding:44px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(1.7rem,5vw,2.2rem);line-height:1.15;margin:0 0 10px;color:var(--p);letter-spacing:-.01em}
 h3{font-size:1.25rem;margin:22px 0 8px}
@@ -126,8 +125,7 @@ details{margin-top:12px}summary{font-weight:700;cursor:pointer;font-size:1.1rem}
 <fieldset><legend>What helps me…</legend><div class="chips" data-g="help"></div></fieldset>
 <p><b>Your profile:</b></p>
 <div class="out" id="profOut" aria-live="polite">Pick a few options above and your paragraph shows up here.</div>
-<p class="eg">Your first name and your choices go into your teacher handout PDF.</p>
-<div class="btns"><a class="btn p" href="#handout">Go to my handout ↓</a><button class="lnk" data-copy="profOut" type="button">Copy paragraph</button></div>
+<button class="btn p" data-copy="profOut" type="button">Copy paragraph</button>
 </section>
 
 <section id="toolbox">
