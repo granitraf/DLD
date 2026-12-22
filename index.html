@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teens with DLD: A Self-Advocacy Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#faf7ff;--fg:#1d1033;--muted:#5b4b7a;--card:#fff;--line:#d9cdf5;--p:#6d28d9;--pi:#fff;--deep:#2e1065;--lilac:#ede4ff;--yel:#ffd23f;--yi:#2e1065;--teal:#2ec4b6;--ti:#06332f;--pink:#ff6fa5;--ki:#4a0426;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;font-size:1.0625rem;line-height:1.6}
+a{color:var(--p);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;border-radius:8px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:9px;padding-bottom:9px;align-items:center}
+nav a,nav button{white-space:nowrap;text-decoration:none;color:#fff;background:none;border:0;font:inherit;padding:6px 13px;border-radius:999px;font-weight:700;font-size:.95rem;cursor:pointer}
+nav a:hover,nav button:hover{background:#6d28d9}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:10}
+.hero{background:linear-gradient(135deg,#4c1d95,#7c3aed 60%,#c026d3);color:#fff;padding:60px 0 54px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:#ffd23f;opacity:.9}
+.hero .wrap{position:relative;z-index:1}
+h1{font-size:clamp(2.6rem,9vw,4.6rem);line-height:1;margin:0 0 6px;letter-spacing:-.03em}
+.sub{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:700;color:var(--yel);margin:0 0 18px}
+.hero p.in{font-size:1.2rem;max-width:32em;margin:0 0 24px}
+.btn{display:inline-block;background:var(--yel);color:var(--yi);border:0;border-radius:14px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.btn.p{background:var(--p);color:var(--pi)}
+.btn.o{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,5vw,2.2rem);line-height:1.15;margin:0 0 10px;color:var(--p);letter-spacing:-.01em}
+h3{font-size:1.25rem;margin:22px 0 8px}
+.def{font-size:1.2rem;background:var(--lilac);border-left:8px solid var(--p);border-radius:14px;padding:16px 20px;margin:0 0 22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px}
+.card p{margin:0}
+.tag{display:inline-block;font-weight:700;border-radius:8px;padding:1px 10px;margin-bottom:6px;font-size:.9rem}
+.myth{border-color:var(--pink)}.myth .tag{background:var(--pink);color:var(--ki)}
+.fact{border-color:var(--teal)}.fact .tag{background:var(--teal);color:var(--ti)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g3 .card{border-top:6px solid var(--p)}.g3 .card:nth-child(3n+2){border-top-color:var(--yel)}.g3 .card:nth-child(3n){border-top-color:var(--teal)}
+.g3 b{display:block;font-size:1.1rem;margin-bottom:4px;color:var(--p)}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-weight:700;font-size:1.15rem;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.chip:hover{border-color:var(--p)}
+[data-g="str"] .chip[aria-pressed="true"]{background:var(--yel);color:var(--yi);border-color:var(--yel);font-weight:700}
+[data-g="need"] .chip[aria-pressed="true"]{background:var(--teal);color:var(--ti);border-color:var(--teal);font-weight:700}
+[data-g="help"] .chip[aria-pressed="true"],.sel .chip[aria-pressed="true"]{background:var(--p);color:var(--pi);border-color:var(--p);font-weight:700}
+label{font-weight:700;display:block;margin-bottom:4px}
+input[type=text]{font:inherit;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;max-width:340px;margin-bottom:18px}
+.out{background:var(--card);border:3px dashed var(--p);border-radius:16px;padding:16px 18px;margin:8px 0 12px;min-height:3.4em}
+.eg{color:var(--muted);font-size:.98rem}
+.tool{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 22px;margin:18px 0}
+.tool h3{margin-top:0;color:var(--p)}
+ul{padding-left:1.2em;margin:.4em 0}li{margin:.35em 0}
+.cardprev{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.cardprev img{width:100%;height:auto;display:block;border-radius:0;box-shadow:none}
+.tw{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}.tw>div{flex:1 1 300px}.hpv{width:230px;max-width:100%;height:auto;border:1px solid var(--line);box-shadow:0 3px 10px rgba(46,16,101,.18)}
+.cp{border-radius:16px;padding:16px 18px;min-height:190px}
+.cp.f{background:#6d28d9;color:#fff}.cp.f b.y{color:#ffd23f}
+.cp.b{background:var(--lilac);border:2px dashed var(--p)}
+.cp ol{padding-left:1.2em;margin:.3em 0}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.who .chip{font-weight:700;padding:10px 18px}
+.share li{margin:.4em 0}
+.end{background:linear-gradient(135deg,#4c1d95,#7c3aed);color:#fff;border-radius:24px;padding:34px 28px;text-align:center}
+.end h2{color:var(--yel);margin:0 0 8px}.end p{font-size:1.2rem;margin:.3em 0}
+footer{background:var(--deep);color:#e9ddff;padding:36px 0 56px;font-size:.98rem}
+footer a{color:#fff}
+details{margin-top:12px}summary{font-weight:700;cursor:pointer;font-size:1.1rem}
+.ref{padding-left:2em;text-indent:-2em;margin:.7em 0;font-size:.95rem}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:var(--yel);color:var(--yi);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.on{opacity:1}
+@media (max-width:700px){.pair,.cardprev{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.hero::after{width:150px;height:150px;right:-40px;top:-40px}}
+@media (max-width:440px){.g3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#understand">Understand DLD</a><a href="#profile">My Profile</a><a href="#toolbox">DLD Toolbox</a><a href="#tell">Who to Tell</a><a href="#notalone">You’re Not Alone</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>Teens with DLD</h1>
+<p class="sub">A Self-Advocacy Guide</p>
+<p class="in">This guide is for you. Learn how your brain handles language, build your profile, and get tools to ask for what you need.</p>
+<a class="btn" href="#profile">Build my profile</a> <a class="btn o" href="#toolbox">Open the toolbox</a>
+</div></header>
+
+<main class="wrap">
+
+<section id="understand">
+<h2>Understand DLD</h2>
+<h3 style="margin-top:0">What DLD is (and isn’t)</h3>
+<p class="def">Developmental language disorder (DLD) is a lifelong brain difference that makes understanding and using spoken or written language more difficult.</p>
+<div class="pair"><div class="card myth"><span class="tag">Myth</span><p>“You’re lazy or not listening.”</p></div><div class="card fact"><span class="tag">Fact</span><p>Understanding and using sentences takes more effort for your brain. Tired or rushed days can make it harder.</p></div></div>
+<div class="pair"><div class="card myth"><span class="tag">Myth</span><p>“You’ll grow out of it.”</p></div><div class="card fact"><span class="tag">Fact</span><p>DLD continues into adulthood. The right supports and strategies make a big difference.</p></div></div>
+<div class="pair"><div class="card myth"><span class="tag">Myth</span><p>“DLD means you’re not smart.”</p></div><div class="card fact"><span class="tag">Fact</span><p>DLD affects language, not intelligence.</p></div></div>
+<div class="pair"><div class="card myth"><span class="tag">Myth</span><p>“It’s rare.”</p></div><div class="card fact"><span class="tag">Fact</span><p>On average, 2 students in every class of 30 have DLD.</p></div></div>
+<h3>What it can look like</h3>
+<p>DLD looks different for everyone. You might have difficulty with some of these, but maybe not all.</p>
+<div class="g3">
+<div class="card"><b>1. Understanding</b><p>Following long instructions, fast talking, or complicated sentences.</p></div>
+<div class="card"><b>2. Talking</b><p>Finding the right word, building sentences, or explaining your ideas in order.</p></div>
+<div class="card"><b>3. Remembering</b><p>Remembering many steps at once.</p></div>
+<div class="card"><b>4. School</b><p>Reading, writing, learning new vocabulary, or group discussions.</p></div>
+<div class="card"><b>5. Friends and social life</b><p>Keeping up with fast jokes, joining conversations, or being understood.</p></div>
+<div class="card"><b>6. Feelings</b><p>Feeling worried or stressed about talking, which can make talking even harder.</p></div>
+</div>
+</section>
+
+<section id="profile">
+<h2>My Profile</h2>
+<h3 style="margin-top:0">Build your strengths and supports profile</h3>
+<p>Tap everything that sounds like you. You’ll get a short paragraph you can share with a teacher, coach, boss, or healthcare provider. Nothing is saved or sent anywhere.</p>
+<label for="nm">Your first name (optional):</label><input type="text" id="nm" autocomplete="off">
+<fieldset><legend>I’m good at… (tap all that apply)</legend><div class="chips" data-g="str"></div></fieldset>
+<fieldset><legend>I find it harder to…</legend><div class="chips" data-g="need"></div></fieldset>
+<fieldset><legend>What helps me…</legend><div class="chips" data-g="help"></div></fieldset>
+<p><b>Your profile:</b></p>
+<div class="out" id="profOut" aria-live="polite">Pick a few options above and your paragraph shows up here.</div>
+<button class="btn p" data-copy="profOut" type="button">Copy paragraph</button>
+</section>
+
+<section id="toolbox">
+<h2>DLD Toolbox</h2>
+<h3 style="margin-top:0">Why is self-advocacy important for DLD?</h3>
+<p>Self-advocacy means speaking up for yourself. It involves knowing what you need, knowing what helps, and telling people clearly and respectfully.</p>
+<p><b>Why it matters for DLD:</b></p>
+<ul>
+<li><b>DLD is often invisible.</b> People can’t see it, so they may think you’re shy, distracted, or not trying.</li>
+<li><b>Supports usually need your voice.</b> People can adjust things only if they know what works for you.</li>
+<li><b>You are the expert on you.</b> Nobody knows your brain better than you do.</li>
+</ul>
+
+<div class="tool"><h3>Tool 1: Phrase Bank</h3><p>Tap a phrase to copy it.</p><div class="chips" id="phrases"></div></div>
+
+<div class="tool"><h3>Tool 2: Teacher Handout</h3><div class="tw"><div>
+<p>Your teacher may not know what DLD is. This two-page handout helps you explain your developmental language disorder, share your strengths and support needs, and give your teacher practical information about DLD.</p>
+<p class="eg">A two-page, fillable PDF. Page 1 is completed by you. Page 2 gives your teacher information and classroom strategies. Fill it in on a computer, or print it and fill it in by hand.</p>
+<a class="btn p" href="assets/DLD-teacher-handout.pdf" download>Download the teacher handout (PDF)</a></div><img class="hpv" src="assets/handout-page1.png" alt="Preview of page 1 of the teacher handout: About me and my developmental language disorder (DLD)"></div></div>
+
+<div class="tool"><h3>Tool 3: Communication Card</h3>
+<div class="cardprev"><img src="assets/card-front.png" alt="Communication card front: I have Developmental Language Disorder (DLD). This makes it difficult for me to understand and use language. Please take a moment to read the back of this card."><img src="assets/card-back.png" alt="Communication card back: What can help me. 1. I may need more time to find words or answer. Please be patient. 2. Short sentences and simple words help me understand. 3. Please repeat or write down instructions. Remembering many steps is hard. Learn more about DLD, with a QR code."></div>
+<p>Put the card somewhere easy to reach, such as your bag or wallet. Show the card when communication is difficult so others can better understand you.</p>
+<p class="eg">A printable, double-sided PDF. Cut it out and fold it, or print it back to back.</p>
+<a class="btn p" href="assets/DLD-communication-card.pdf" download>Download the communication card (PDF)</a></div>
+</section>
+
+<section id="tell">
+<h2>Who to Tell</h2>
+<h3 style="margin-top:0">Should I tell them about my DLD?</h3>
+<p>It’s your choice. You can tell everyone, some people, or nobody, and you can change your mind. Telling someone about your DLD helps if it leads to support.</p>
+<div class="who sel" id="who"></div>
+<div class="card" id="whoOut" aria-live="polite"></div>
+<h3>Ways to share</h3>
+<ul class="share">
+<li><b>Name it:</b> “I have a language disorder called DLD.”</li>
+<li><b>Describe it:</b> “I take longer to process spoken instructions.”</li>
+<li><b>Just ask:</b> “Could you write the steps down for me?”</li>
+</ul>
+</section>
+
+<section id="notalone">
+<div class="end"><h2>You’re Not Alone</h2>
+<p>You have strengths, your DLD toolbox, and people who can help.</p>
+<p><b>Next step:</b> Pick one tool from this page and try it this week!</p></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p><b>About this website</b><br>Created by Kaylee Mainville as a final project for Western University’s M.Cl.Sc. Developmental Language Disorders (DLD II) course. 2026.</p>
+<details><summary>Sources</summary>
+<p class="ref">Best, M., Burke, M., Rossetti, Z., Demissie, S., Hughes, O., Ramirez, M., &amp; Kunzier, T. (2025). Perspectives of transition-aged youth with intellectual and/or developmental disabilities about self-advocacy and civic engagement. <i>Journal of Developmental and Physical Disabilities, 37</i>(5), 813–832. <a href="https://doi.org/10.1007/s10882-024-09985-1">https://doi.org/10.1007/s10882-024-09985-1</a></p>
+<p class="ref">DLDandMe. (n.d.). <i>Youth’s corner</i>. <a href="https://www.dldandme.org/youths-corner">https://www.dldandme.org/youths-corner</a></p>
+<p class="ref">Ekström, A., Sandgren, O., Sahlén, B., &amp; Samuelsson, C. (2023). “It depends on who I’m with”: How young people with developmental language disorder describe their experiences of language and communication in school. <i>International Journal of Language &amp; Communication Disorders, 58</i>(4), 1168–1181. <a href="https://doi.org/10.1111/1460-6984.12850">https://doi.org/10.1111/1460-6984.12850</a></p>
+<p class="ref">McGregor, K. K. (2020). How we fail children with developmental language disorder. <i>Language, Speech, and Hearing Services in Schools, 51</i>(4), 981–992. <a href="https://doi.org/10.1044/2020_LSHSS-20-00003">https://doi.org/10.1044/2020_LSHSS-20-00003</a></p>
+<p class="ref">RADLD. (n.d.). <i>Developmental language disorder</i>. <a href="https://radld.org/about/dld/">https://radld.org/about/dld/</a></p>
+<p class="ref">RCIL. (2026, February 3). <i>Self-advocacy 101: Speaking up for your needs and rights</i>. <a href="https://www.rcil.com/news/selfadvocacy-101-speaking-up-for-your-needs-and-rights/">https://www.rcil.com/news/selfadvocacy-101-speaking-up-for-your-needs-and-rights/</a></p>
+<p class="ref">Regroupement TDL Québec. (n.d.-a). <i>Adapt your communication: Understanding DLD and discovering the communication card</i>. <a href="https://www.regroupementtdl.ca/en/dld-card/">https://www.regroupementtdl.ca/en/dld-card/</a></p>
+<p class="ref">Regroupement TDL Québec. (n.d.-b). <i>Developmental language disorder (DLD) in adolescents</i>. <a href="https://www.regroupementtdl.ca/en/developmental-language-disorder-dld-adolescents/">https://www.regroupementtdl.ca/en/developmental-language-disorder-dld-adolescents/</a></p>
+<p class="ref">The DLD Project. (n.d.-a). <i>Developmental language disorder (DLD)</i>. <a href="https://thedldproject.com/developmental-language-disorder-dld/">https://thedldproject.com/developmental-language-disorder-dld/</a></p>
+<p class="ref">The DLD Project. (n.d.-b). <i>DLD resources for families</i>. <a href="https://thedldproject.com/families/resources-for-families/">https://thedldproject.com/families/resources-for-families/</a></p>
+<p class="ref">Timler, G. R., Zane, E., Decker, A. L., Ritter, R., &amp; Stewart, A. (2025). Best practices for supporting social–emotional development in children with developmental language disorder and attention-deficit/hyperactivity disorder. <i>Perspectives of the ASHA Special Interest Groups, 10</i>(1), 1–17. <a href="https://doi.org/10.1044/2024_PERSP-24-00088">https://doi.org/10.1044/2024_PERSP-24-00088</a></p>
+<p class="ref">Wilmot, A., Boyes, M., Sievers, R., Leitão, S., &amp; Norbury, C. (2024). Impact of developmental language disorders on mental health and well-being across the lifespan: A qualitative study including the perspectives of UK adults with DLD and Australian speech-language therapists. <i>BMJ Open, 14</i>(10), Article e087532. <a href="https://doi.org/10.1136/bmjopen-2024-087532">https://doi.org/10.1136/bmjopen-2024-087532</a></p>
+<p class="ref">Yew, S. G. K., &amp; O’Kearney, R. (2013). Emotional and behavioural outcomes later in childhood and adolescence for children with specific language impairments: Meta-analyses of controlled prospective studies. <i>Journal of Child Psychology and Psychiatry, 54</i>(5), 516–524. <a href="https://doi.org/10.1111/jcpp.12009">https://doi.org/10.1111/jcpp.12009</a></p>
+</details>
+</div></footer>
+<div class="toast" id="toast" role="status">Copied</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1500)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copied')}catch(e){const n=document.createElement('textarea');n.value=txt;document.body.appendChild(n);n.select();try{document.execCommand('copy');toast('Copied')}catch(_){toast('Select the text and copy it')}n.remove()}}
+$$('[data-copy]').forEach(b=>b.onclick=()=>copy($('#'+b.dataset.copy).textContent));
+const L={
+str:"hands-on learning|creative ideas|thinking visually|sticking with it|understanding people|making people laugh|tech and gaming|drawing or design|music|sports|solving problems|being a good friend|being kind|working hard|being curious|being organized|remembering places and faces|building or fixing things|acting or drama|working with animals|cooking|math|science|being honest|being loyal|leading others|staying calm under pressure|helping others|learning by watching|being creative with my hands",
+need:"follow long spoken instructions|find the exact word|organize my ideas when I talk or write|understand complicated sentences|keep up in fast conversations|answer on the spot|remember several steps|understand jokes or sayings|understand long texts|put my thoughts into writing|tell a story in order|speak up in a group|ask questions|talk when I’m nervous",
+help:"instructions in writing|extra time|hearing it said another way|pictures, diagrams, or examples|steps in small chunks|someone checking in with me|simple words|slower talking|instructions repeated|a quiet space|a heads-up about what’s coming|notes or slides ahead of time|answering in writing|practice before presenting|a warning before I’m called on|working with a partner|a checklist|reminders|seeing an example first|breaks|the main point first|a calm tone|asking questions without judgment|texting or email instead of phone calls|voice-to-text or recording tools|graphic organizers"};
+function chip(txt,pressed){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=txt;b.setAttribute('aria-pressed',pressed?'true':'false');return b}
+Object.keys(L).forEach(k=>L[k].split('|').forEach(t=>{const b=chip(t);b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');prof()};$('[data-g="'+k+'"]').appendChild(b)}));
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const sel=g=>$$('[data-g="'+g+'"] .chip[aria-pressed="true"]').map(c=>c.textContent);
+function prof(){const s=sel('str'),n=sel('need'),h=sel('help'),nm=$('#nm').value.trim();
+if(!s.length&&!n.length&&!h.length){$('#profOut').textContent='Pick a few options above and your paragraph shows up here.';return}
+let t=(nm?'Hi, I’m '+nm+'. ':'')+'I have developmental language disorder (DLD), which makes it hard for me to use and understand language. ';
+if(s.length)t+='I’m good at '+list(s)+'. ';
+if(n.length)t+='I find it harder to '+list(n)+'. ';
+if(h.length)t+='It really helps me when I get '+list(h)+'. ';
+$('#profOut').textContent=t+'Thank you for helping me do my best!'}
+$('#nm').oninput=prof;
+['Can you say that another way?','Can you repeat that, please?','Can you give me an example?','I need a minute to think.','Can you write that down for me?','Can I say it back to check I understood?','What’s the most important part?','Can we go step by step?','Can I answer in writing?','I have DLD, which can make this harder. Here’s what helps me.'].forEach(p=>{const b=chip('“'+p+'”');b.onclick=()=>copy(p);$('#phrases').appendChild(b)});
+const W={'Teacher':['Teachers can change how they teach only if they know what you need.','“Could you write the instructions down for me?”','Bring your handout.'],
+'Friend':['Friends can be more patient, and it feels good to be understood.','“Sometimes I need a minute to find my words.”','You don’t have to explain everything. Share just what helps.'],
+'Boss':['You can ask for changes, like written tasks and clear steps, so you can do your best work.','“I work best when tasks are in writing. Could you email them to me?”','You decide how much to share. You can ask for a change without naming DLD.'],
+'Health care provider':['Health appointments might use fast talking and big words. Understanding them matters.','“Could you go slowly and write down the plan?”','Ask for a summary of the key points at the end.']};
+function showWho(k){$$('#who .chip').forEach(c=>c.setAttribute('aria-pressed',c.textContent===k?'true':'false'));const w=W[k];$('#whoOut').innerHTML='<h3 style="margin-top:0">'+k+'</h3><ul><li><b>Why tell:</b> '+w[0]+'</li><li><b>Try:</b> '+w[1]+'</li><li><b>Tip:</b> '+w[2]+'</li></ul>'}
+Object.keys(W).forEach(k=>{const b=chip(k);b.onclick=()=>showWho(k);$('#who').appendChild(b)});showWho('Teacher');
+</script>
+</body>
+</html>
